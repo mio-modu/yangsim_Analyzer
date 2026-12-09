@@ -137,6 +137,49 @@ canvas#cv{width:100%;max-width:400px;height:auto;display:block;margin:40px auto 
   background:#1A0F0B;border-radius:3px;font-size:13px;line-height:1.7;color:#E0B3A4}
 .warn b{color:#F0C4B5;font-weight:500}
 
+/* ── 답하기 전에 ──
+   답한 뒤에 고지하면 고지가 아니다. 선언문은 결과 화면에도 있지만,
+   그건 이미 기록이 들어간 뒤다. 무엇이 쌓이는지는 **첫 화면**에 있어야
+   한다. 첫 선택을 누르는 순간(body.go) 사라진다. */
+.disclose{margin:52px auto 0;max-width:460px;text-align:left;border:1px solid var(--edge);
+  background:var(--panel);border-radius:2px;padding:20px 20px 16px}
+body.go .disclose{display:none}
+.disclose h2{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--warm);margin:0 0 4px;font-weight:500}
+.disclose .row{margin-top:15px;padding-top:14px;border-top:1px solid var(--edge)}
+.disclose b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);
+  margin-bottom:5px;letter-spacing:.01em}
+.disclose span{display:block;font-size:12.5px;line-height:1.72;color:var(--ink-dim)}
+.disclose i{font-style:normal;color:var(--ink);font-weight:500}
+.disclose code{font-family:var(--mono);font-size:.88em;color:var(--ink-faint)}
+.disclose .more{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--edge);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint)}
+.disclose a{color:var(--warm);text-decoration:none;border-bottom:1px solid rgba(224,169,59,.4)}
+.disclose a:hover,.disclose a:focus-visible{border-bottom-color:var(--warm)}
+.disclose .more em{font-style:normal;margin:0 7px}
+
+/* ── 이 기록이 무엇인가 ──
+   삭제를 요청하려면 어느 행인지 가릴 수 있어야 한다. 새 칸을 만들지
+   않는다 — id 와 at 은 처음부터 있던 칸이고, 그 값을 그 사람에게
+   돌려줄 뿐이다. 이게 없으면 「빼낼 수 있습니다」가 빈말이 된다. */
+.ident{margin:34px auto 0;max-width:23em;padding:15px 17px;border:1px dashed var(--edge);
+  border-radius:2px;text-align:left}
+.ident .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint)}
+.ident .v{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin-top:7px;
+  line-height:1.65;word-break:break-all}
+.ident p{font-size:11.5px;line-height:1.7;color:var(--ink-faint);margin:10px 0 0}
+.ident a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--edge)}
+.ident a:hover{color:var(--warm);border-bottom-color:var(--warm)}
+.ident .ghost{display:block;margin:8px 0 0;padding:7px 0;text-align:left}
+
+/* ── 사이트 바닥 — 모든 화면에 있는다 ── */
+.sitefoot{margin:56px auto 0;max-width:520px;padding-top:22px;border-top:1px solid var(--edge);
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em;line-height:2}
+.sitefoot a{color:var(--ink-faint);text-decoration:none;border-bottom:1px solid var(--edge)}
+.sitefoot a:hover,.sitefoot a:focus-visible{color:var(--warm);border-bottom-color:var(--warm)}
+.sitefoot em{font-style:normal;margin:0 8px}
+
 @media (prefers-reduced-motion: reduce){*{transition-duration:.001ms !important;animation-duration:.001ms !important}}
 </style>
 <link rel="canonical" href="https://yangsimanalyzer.vercel.app/">
@@ -172,11 +215,50 @@ canvas#cv{width:100%;max-width:400px;height:auto;display:block;margin:40px auto 
     <div class="mark">Conscience Coordinates</div>
     <h1>당신은 어디에<br>서 있습니까</h1>
     <p class="lede">정답이 없는 질문 다섯 개.<br>채점하지 않습니다. 당신의 판단이 좌표 위 어디에 놓이는지만 기록합니다.</p>
-    <div class="counter">지금까지 <b id="nCount">—</b> 명이 기록을 남겼습니다</div>
+    <div class="counter">지금까지 <b id="nCount">—</b> 개의 기록이 남았습니다</div>
   </header>
 
   <div id="stage"></div>
+
+  <section class="disclose">
+    <h2>답하기 전에</h2>
+
+    <div class="row">
+      <b>어느 전통의 판단인가</b>
+      <span>문항은 한국어로 쓰였고 한국 사회의 맥락에서 만들었습니다.
+      이유마다 붙은 가중치를 매긴 사람은 기독교 전통에서 왔습니다.
+      <i>「보편 양심」이 아닙니다.</i> 그 기준은 전부 공개돼 있습니다.</span>
+    </div>
+
+    <div class="row">
+      <b>무엇이 쌓이는가</b>
+      <span>다섯 문항의 선택·이유 조합, 계산된 점수와 유형,
+      브라우저가 알려 주는 쓰는 말(<code>ko-KR</code> 꼴), 시각.
+      <i>이게 전부입니다</i> — 이름·이메일·로그인·IP·위치·추적 쿠키를
+      수집하지 않습니다.</span>
+    </div>
+
+    <div class="row">
+      <b>어디에 쓰는가</b>
+      <span>모인 응답을 <i>익명 공개 데이터셋으로 배포합니다.</i>
+      모으기 전에 먼저 선언합니다. 팔지 않고, 개인화에 쓰지 않습니다.</span>
+    </div>
+
+    <div class="row">
+      <b>빼낼 수 있는가</b>
+      <span>답하지 않으면 아무것도 남지 않습니다. 답한 뒤에는 결과 화면에
+      뜨는 기록 번호로 삭제를 요청하실 수 있습니다.
+      <i>안 되는 경우까지 적어 두었습니다.</i></span>
+    </div>
+
+    <p class="more"><a href="/ethics">윤리 설계 · 가중치 전부 공개</a><em>·</em><a href="/privacy">개인정보처리방침</a></p>
+  </section>
 </div>
+
+<footer class="sitefoot">
+  <a href="/ethics">윤리 설계</a><em>·</em><a href="/privacy">개인정보처리방침</a><em>·</em><a href="https://github.com/mio-modu/yangsim_Analyzer" target="_blank" rel="noopener">소스와 설계 문서</a><br>
+  양심 좌표 · 숫자를 지어내지 않습니다 · 보편이라 주장하지 않습니다
+</footer>
 
 <div class="toast" id="toast"></div>
 <script>
@@ -244,20 +326,31 @@ const Store = {
      그 사이 들어온 사람들의 기록은 되돌릴 수 없다. */
   async save(rec){
     this._push(rec);
-    if(!live()) return {ok:false, why:'서버가 연결돼 있지 않습니다'};
-    const post = row => fetch(SUPABASE.url+'/rest/v1/'+SUPABASE.table, {
+    if(!live()) return {ok:false, row:null, why:'서버가 연결돼 있지 않습니다'};
+
+    /* `return=representation` 으로 넣으면 **서버가 적은 그 행**이 그대로
+       돌아온다. 거기 있는 `id` 와 `at` 을 결과 화면에 적는다.
+
+       이게 없으면 ETHICS.md 결정 4(「자기 응답을 빼낼 수 있습니다」)가
+       빈말이 된다. 식별자가 없는 표에서 어느 행이 그 사람 것인지 가릴
+       수단이 달리 없기 때문이다.
+
+       **새로 모으는 것은 하나도 없다.** `id` 와 `at` 은 처음부터 있던
+       칸이고 `anon` 이 이미 읽을 수 있는 값이다. 그 사람 것을 그 사람에게
+       돌려줄 뿐이다. */
+    const post = (row, pref) => fetch(SUPABASE.url+'/rest/v1/'+SUPABASE.table, {
       method:'POST',
-      headers:Object.assign(H(),{'Content-Type':'application/json', Prefer:'return=minimal'}),
+      headers:Object.assign(H(),{'Content-Type':'application/json', Prefer:'return='+pref}),
       body: JSON.stringify([row])
     });
-    const errOf = async r => {
-      if(r.ok) return '';
-      try{ const j = await r.json(); return j.message || j.hint || j.code || ''; }catch(e){ return ''; }
-    };
+    const body = async r => { try{ return await r.json(); }catch(e){ return null; } };
+    const errOf = (r,j) => r.ok ? '' : ((j && (j.message||j.hint||j.code)) || '');
     const bare = {path:rec.path, hcq:rec.hcq, type:rec.type};
+
     try{
-      let r = await post(Object.assign({lang:rec.lang||null}, bare));
-      let detail = await errOf(r);
+      let r = await post(Object.assign({lang:rec.lang||null}, bare), 'representation');
+      let j = await body(r), detail = errOf(r,j);
+
       /* 표에 lang 칸을 아직 안 만들었으면 PostgREST 가 400 으로 되돌린다.
          그때 **답을 통째로 버리면 안 된다.** 언어는 있으면 좋은 것이고
          답은 반드시 남아야 한다. 칸을 빼고 한 번만 다시 보낸다.
@@ -267,15 +360,27 @@ const Store = {
         this._noLang = true;
         console.warn('[양심좌표] 표에 lang 칸이 없습니다 — 언어 없이 저장합니다.'
                    + ' DEPLOY.md 【1-b】의 alter table 을 돌리세요.');
-        r = await post(bare);
-        detail = await errOf(r);
+        r = await post(bare, 'representation');
+        j = await body(r); detail = errOf(r,j);
       }
-      if(r.ok) return {ok:true, lang: !this._noLang};
+
+      /* 행을 돌려받는 것은 **있으면 좋은 것**이고, 기록이 남는 것은
+         반드시여야 한다. 돌려받기가 막혀 있는 표(select 권한을 안 준
+         경우)에서 답을 잃지 않도록, 막히면 옛 방식으로 한 번 더 넣는다. */
+      if(!r.ok && !this._noRepr){
+        this._noRepr = true;
+        console.warn('[양심좌표] 행을 돌려받지 못했습니다 — 기록만 남깁니다.', detail);
+        r = await post(this._noLang ? bare : Object.assign({lang:rec.lang||null}, bare), 'minimal');
+        j = await body(r); detail = errOf(r,j);
+        if(r.ok) return {ok:true, lang:!this._noLang, row:null};
+      }
+
+      if(r.ok) return {ok:true, lang:!this._noLang, row:(Array.isArray(j) && j[0]) || null};
       console.error('[양심좌표] 저장 실패', r.status, detail);
-      return {ok:false, why:`서버가 ${r.status}로 거절했습니다${detail?' — '+detail:''}`};
+      return {ok:false, row:null, why:`서버가 ${r.status}로 거절했습니다${detail?' — '+detail:''}`};
     }catch(e){
       console.error('[양심좌표] 저장 실패(연결)', e);
-      return {ok:false, why:'서버에 닿지 못했습니다 — 주소나 네트워크를 확인하세요'};
+      return {ok:false, row:null, why:'서버에 닿지 못했습니다 — 주소나 네트워크를 확인하세요'};
     }
   },
 
@@ -749,7 +854,7 @@ async function makeCard(res){
   box(70,'HCQ · 따뜻함', String(res.hcq), '#E0A93B',
       `눈금 ${HCQ_SPAN.lo}–${HCQ_SPAN.hi} · 가운데 ${HCQ_SPAN.mid}`);
   box(590,'RQ · 희귀함', res.rq===null?'—':String(res.rq), '#A99AF8',
-      res.rq===null?'30명부터 잽니다':`${res.N.toLocaleString()}명에서 쟀습니다`);
+      res.rq===null?'기록 30개부터':`기록 ${res.N.toLocaleString()}개에서 쟀습니다`);
 
   /* 희귀 문장 */
   c.textAlign='center';
@@ -757,11 +862,11 @@ async function makeCard(res){
     c.fillStyle='rgba(7,9,11,.76)'; c.fillRect(70,812,940,180);
     c.strokeStyle='rgba(142,123,245,.34)'; c.lineWidth=2; c.strokeRect(70,812,940,180);
     c.font='700 40px "Nanum Myeongjo", serif'; c.fillStyle='#A99AF8';
-    c.fillText(`${res.N.toLocaleString()}명 중`, W/2, 882);
-    c.fillText(`나와 똑같이 답한 사람 ${res.twin}명`, W/2, 938);
+    c.fillText(`기록 ${res.N.toLocaleString()}개 가운데`, W/2, 882);
+    c.fillText(`나와 똑같이 답한 기록 ${res.twin}개`, W/2, 938);
   }else{
     c.font='300 30px "Noto Sans KR", sans-serif'; c.fillStyle='#7A8894';
-    c.fillText(`지금까지 ${res.N.toLocaleString()}명이 기록을 남겼습니다`, W/2, 896);
+    c.fillText(`지금까지 ${res.N.toLocaleString()}개의 기록이 남았습니다`, W/2, 896);
   }
 
   /* 아래쪽에 글자가 놓이므로 어둠을 한 겹 깐다 */
@@ -771,8 +876,8 @@ async function makeCard(res){
 
   if(res.rq!==null && res.twin!==null && res.sameChoice>res.twin){
     c.font='300 26px "Noto Sans KR", sans-serif'; c.fillStyle='#8A99A6';
-    c.fillText(`같은 선택을 한 사람은 ${res.sameChoice}명.`, W/2, 1034);
-    c.fillText(`같은 이유로 그렇게 한 사람은 ${res.twin}명.`, W/2, 1070);
+    c.fillText(`선택만 같은 기록은 ${res.sameChoice}개.`, W/2, 1034);
+    c.fillText(`같은 이유로 그렇게 한 기록은 ${res.twin}개.`, W/2, 1070);
   }
   c.font='400 30px "Nanum Myeongjo", serif'; c.fillStyle='#A5B2BC';
   c.fillText('이 기록은 언젠가', W/2, 1130);
@@ -789,6 +894,34 @@ async function makeCard(res){
   return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
 }
 
+/* ── 이 기록이 무엇인가 ──
+   삭제를 요청하려면 「어느 행인가」를 가릴 수 있어야 한다. 표에 식별값이
+   없으므로, 서버가 그 행에 붙인 번호와 시각을 그 사람에게 돌려주는 것이
+   유일한 길이다. 돌려받지 못했으면 **받은 척하지 않는다** — 그 자리에
+   무엇이 비었는지 적는다. */
+function identOf(){
+  const row = S.saved && S.saved.row;
+  if(row && row.id != null){
+    let when = String(row.at || '');
+    try{ when = new Date(row.at).toISOString().replace('T',' ').slice(0,19) + ' UTC'; }catch(e){}
+    return {ok:true, text:`기록 번호 ${row.id}\n경로 ${row.path}\n시각 ${when}`};
+  }
+  const when = new Date().toISOString().replace('T',' ').slice(0,19) + ' UTC';
+  return {ok:false, text:`경로 ${path()}\n시각 ${when} (이 기기의 시계)`};
+}
+function identBlock(){
+  const id = identOf();
+  return `<div class="ident">
+      <div class="k">이 기록</div>
+      <div class="v">${esc(id.text).replace(/\n/g,'<br>')}</div>
+      <button class="ghost" id="copyid">기록 정보 복사</button>
+      <p>${id.ok
+        ? '삭제를 원하시면 이 정보를 <a href="mailto:lumain5628@gmail.com">lumain5628@gmail.com</a> 으로 보내 주세요.'
+        : '서버가 기록 번호를 돌려주지 않았습니다. 이 값만으로는 특정이 안 될 수 있습니다.'}
+      <a href="/privacy">방법과 한계</a></p>
+    </div>`;
+}
+
 /* ── 결과 ── */
 function renderResult(){
   const res=score(); S.last=res;
@@ -803,7 +936,7 @@ function renderResult(){
         <div class="ax warm"><div class="k">따뜻함</div><div class="v">${hcq}</div>
           <div class="sc">설계값<br>눈금 ${HCQ_SPAN.lo}–${HCQ_SPAN.hi} · 가운데 ${HCQ_SPAN.mid}</div></div>
         <div class="ax rare"><div class="k">희귀함</div><div class="v">${rq===null?'—':rq}</div>
-          <div class="sc">측정값<br>${rq===null?'30명부터 잽니다':`${N.toLocaleString()}명에서 쟀습니다`}</div></div>
+          <div class="sc">측정값<br>${rq===null?'기록 30개부터 잽니다':`기록 ${N.toLocaleString()}개에서 쟀습니다`}</div></div>
       </div>
 
       <canvas id="cv"></canvas>
@@ -811,10 +944,10 @@ function renderResult(){
       <div class="nth">당신은 <b>${N.toLocaleString()}</b>번째 기록입니다</div>
 
       ${(rq!==null && twin!==null)?`<div class="rare-line">
-        <div class="big">${N.toLocaleString()}명 중<br>당신과 똑같이 답한 사람은<br>${twin}명입니다</div>
+        <div class="big">기록 ${N.toLocaleString()}개 가운데<br>당신과 똑같이 답한 기록은<br>${twin}개입니다</div>
         <div class="sm">${((twin/Math.max(N,1))*100).toFixed(1)}% · 선택과 이유까지 전부 일치</div>
-        ${sameChoice>twin?`<div class="sm2">같은 선택을 한 사람은 ${sameChoice}명입니다.<br>같은 이유로 그렇게 한 사람이 ${twin}명입니다.</div>`:''}
-      </div>`:`<div class="waiting">희귀함은 30명이 모이면 계산됩니다.<br>지금은 아직 이른 자리입니다.<br><b>30명이 넘으면 좌표가 다시 잡혀, 같은 답이어도 유형이 바뀔 수 있습니다.</b></div>`}
+        ${sameChoice>twin?`<div class="sm2">선택만 같은 기록은 ${sameChoice}개입니다.<br>같은 이유로 그렇게 한 기록이 ${twin}개입니다.</div>`:''}
+      </div>`:`<div class="waiting">희귀함은 기록이 30개 모이면 계산됩니다.<br>지금은 아직 이른 자리입니다.<br><b>30개가 넘으면 좌표가 다시 잡혀, 같은 답이어도 유형이 바뀔 수 있습니다.</b></div>`}
 
       <div class="acts">
         <button class="btn primary" id="share">결과 카드 공유하기</button>
@@ -822,6 +955,8 @@ function renderResult(){
         <button class="btn" id="copy">문장으로 복사</button>
         <button class="ghost" id="again">다시 해보기</button>
       </div>
+
+      ${identBlock()}
 
       ${(S.saved && !S.saved.ok) ? `<div class="warn">
         <b>이 기록이 서버에 저장되지 않았습니다.</b><br>${esc(S.saved.why)}
@@ -845,6 +980,7 @@ function renderResult(){
   $('#again').onclick = ()=>{ S.i=0; S.stage=0; S.g=null; S.picks=[];
     document.body.classList.remove('go'); boot(); scrollTo({top:0,behavior:'smooth'}); };
   $('#copy').onclick  = ()=> copyText(shareText(res));
+  $('#copyid').onclick = ()=> copyText(identOf().text);
   /* 카드 이미지에는 링크가 없다. 받은 사람이 들어올 길을 따로 연다. */
   $('#link').onclick  = async ()=>{
     const payload = {title:'양심 좌표', text:'정답이 없는 질문 다섯 개. 당신은 어디에 서 있습니까.', url:location.origin + location.pathname};
@@ -894,7 +1030,7 @@ async function saveFile(blob, name){
 function shareText(r){
   return `나의 양심 좌표: ${r.t.ko} (${r.t.en})`
     + `\n따뜻함 ${r.hcq} (눈금 ${HCQ_SPAN.lo}–${HCQ_SPAN.hi}, 가운데 ${HCQ_SPAN.mid})`
-    + (r.rq!==null&&r.twin!==null?` · 희귀함 ${r.rq}\n${r.N.toLocaleString()}명 중 나와 똑같이 답한 사람 ${r.twin}명`:'')
+    + (r.rq!==null&&r.twin!==null?` · 희귀함 ${r.rq}\n기록 ${r.N.toLocaleString()}개 중 나와 똑같이 답한 기록 ${r.twin}개`:'')
     + `\n\n다섯 개의 답 없는 질문. 당신은 어디에 서 있습니까.\n${location.href}`;
 }
 async function copyText(txt){
