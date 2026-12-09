@@ -4,6 +4,46 @@
 
 ---
 
+## 📍 지금 어디에 붙어 있는가 — 먼저 적어 둡니다
+
+**이걸 안 적어 뒀다가 실제로 못 찾았습니다.** 프로젝트 이름이 `yangsim` 이
+아니라 다른 서비스 이름이라 목록에서 알아보지 못했습니다. 두 번 겪지
+않으려고 여기에 적습니다.
+
+| | |
+|---|---|
+| Supabase 프로젝트 ref | `geqjbvpliqgrotczepil` |
+| 대시보드 | https://supabase.com/dashboard/project/geqjbvpliqgrotczepil |
+| SQL 편집기 바로가기 | https://supabase.com/dashboard/project/geqjbvpliqgrotczepil/sql/new |
+| 리전 | ap-northeast-2 (서울) |
+| 표 | `public.conscience_logs` |
+| 집계 함수 | `public.conscience_stats(text)` |
+| 배포 | Vercel → https://yangsimanalyzer.vercel.app |
+
+> **⚠ 이 프로젝트는 다른 서비스와 함께 씁니다.** 무료 플랜은 **계정당 활성
+> 프로젝트 2개**가 한도라 양심 좌표만의 프로젝트를 따로 두지 못했습니다.
+>
+> 그래서 **이 사이트의 공개 키는 프로젝트 전체의 키입니다.** 같은 프로젝트의
+> 다른 표도 같은 키가 닿습니다. 공개 키가 공개되는 것은 설계대로지만, 양심
+> 좌표는 널리 뿌릴 사이트이므로 **옆 표의 RLS가 느슨하면 그 느슨함이 같이
+> 노출됩니다.** 표를 하나 더 만들 때마다 아래를 돌려 확인하십시오.
+>
+> ```sql
+> select table_name, string_agg(privilege_type, ', ' order by privilege_type) as 권한
+> from information_schema.role_table_grants
+> where grantee = 'anon' and table_schema = 'public'
+> group by table_name order by table_name;
+> ```
+>
+> `conscience_logs` 는 **`INSERT, SELECT` 만** 있어야 합니다.
+> `UPDATE` 나 `DELETE` 가 보이면 남의 기록을 고치거나 지울 수 있다는 뜻입니다.
+
+**프로젝트를 분리해야 할 때가 오면** — 전송량이 무료 한도에 닿거나 Pro 로
+올릴 때입니다. 그때는 옮기기 전에 기존 기록을 먼저 내보내십시오. **옮긴 뒤에
+들어온 기록과 옮기기 전 기록이 갈라지면 못 합칩니다.**
+
+---
+
 ## ⚠ 순서를 꼭 지키세요
 
 **Supabase를 먼저 붙이고 나서 링크를 퍼뜨리세요.**
